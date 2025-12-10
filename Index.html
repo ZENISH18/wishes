@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Happy Birthday ❤️</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg1: #fff6f9;
+        --bg2: #fff0f4;
+        --muted: #6f6b76;
+        --curtain: #ff85a2;
+        --curtain-dark: #e8355b;
+        --pink: #ff6f91;
+        --light-pink: #ffb3c1;
+        --cake-color: #ff5a87;
+      }
+
+      /* ---------- General ---------- */
+      html,
+      body {
+        margin: 0;
+        font-family: "Poppins", system-ui, Arial;
+        background: linear-gradient(180deg, var(--bg1), var(--bg2));
+        color: #111;
+        overflow-x: hidden;
+      }
+
+      /* ---------- LOGIN SCREEN ---------- */
+      #loginScreen {
+        position: fixed;
+        inset: 0;
+        background: #ffe6ec;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+      }
+      #loginBox {
+        background: white;
+        padding: 20px;
+        width: 90%;
+        max-width: 350px;
+        border-radius: 14px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+      #loginBox input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-bottom: 16px;
+      }
+      #loginBox button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: #d94a6f;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #loginError {
+        color: red;
+        display: none;
+        margin-top: 10px;
+      }
+      @keyframes shake {
+        0% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-6px);
+        }
+        50% {
+          transform: translateX(6px);
+        }
+        75% {
+          transform: translateX(-6px);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      /* ---------- ENTRY CURTAINS ---------- */
+      .wrap {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 16px;
+      }
+      .stage {
+        width: 100%;
+        max-width: 100%;
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        background: #fff4f7;
+      }
+      .curtain-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        cursor: pointer;
+      }
+      .curtain {
+        flex: 1;
+        background: linear-gradient(90deg, var(--curtain), var(--curtain-dark));
+        transition: transform 0.8s ease;
+      }
+      .curtain.left {
+        transform: translateX(0);
+      }
+      .curtain.right {
+        transform: translateX(0);
+      }
+
+      .curtain-text {
+        position: absolute;
+        top: 12%;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        color: #fff;
+        z-index: 60;
+        width: 90%;
+        max-width: 300px;
+        padding: 10px;
+      }
+      .curtain-text h2 {
+        margin: 0;
+        font-size: 20px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      .curtain-text p {
+        margin-top: 6px;
+        font-size: 14px;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      .curtain-open .curtain.left {
+        transform: translateX(-100%);
+      }
+      .curtain-open .curtain.right {
+        transform: translateX(100%);
+      }
+      .curtain-open .curtain-text {
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      .content {
+        padding: 16px 12px 120px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .revealed .content {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---------- Content Styles ---------- */
+      .curved-header {
+        margin-bottom: 10px;
+        height: 120px;
+        padding-top: 6px;
+      }
+      .curved-svg {
+        width: 100%;
+        height: 100%;
+      }
+      .curved-textpath {
+        font-weight: 1000;
+        fill: #ef547b;
+        font-size: 45px;
+      }
+
+      .card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 18px 50px rgba(12, 12, 30, 0.12);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .inner {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+      }
+      .left-box {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+      .photo {
+        width: 100%;
+        max-width: 100%;
+        height: 200px;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .right-box {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #fff4f7, #fff1f4);
+        text-align: center;
+      }
+      .right-box h2 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .right-box p {
+        margin: 8px 0 0 0;
+        color: var(--muted);
+        line-height: 1.5;
+        font-size: 14px;
+      }
+      .signature {
+        margin-top: 10px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .qa-section {
+        background: white;
+        padding: 16px;
+        border-radius: 16px;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+        margin-top: 20px;
+      }
+      .qa-section h3 {
+        margin: 0;
+        font-weight: 700;
+        color: #e44a75;
+        text-align: center;
+        font-size: 20px;
+      }
+      .qa-section > p {
+        margin-top: 6px;
+        color: #7b6d77;
+        text-align: center;
+        line-height: 1.5;
+        font-size: 14px;
+      }
+      .qa-box {
+        margin-top: 16px;
+        background: linear-gradient(180deg, #fff5f8, #fff1f4);
+        border-radius: 14px;
+        padding: 12px 14px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      }
+      .qa-box h4 {
+        margin: 0;
+        font-size: 15px;
+        color: #e84b7c;
+        font-weight: 600;
+      }
+      .qa-box p {
+        margin: 6px 0 0;
+        font-size: 13px;
+        color: #6f6570;
+        line-height: 1.5;
+      }
+      .end-note {
+        margin-top: 16px;
+        text-align: center;
+        font-size: 14px;
+        color: #5f4d56;
+        font-weight: 500;
+      }
+
+      /* ---------- Floating Hearts, Balloons & Cake ---------- */
+      .floating-icon {
+        position: fixed;
+        pointer-events: none;
+        z-index: 10;
+        opacity: 0.6;
+        font-size: 22px;
+        animation: floatInfinite linear infinite;
+      }
+
+      @keyframes floatInfinite {
+        0% {
+          transform: translateY(100vh) translateX(0) rotate(0deg);
+          opacity: 0.6;
+        }
+        50% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-200px) translateX(50px) rotate(360deg);
+          opacity: 0.3;
+        }
+      }
+
+      /* ---------- MOBILE OPTIMIZATION ---------- */
+      @media (max-width: 480px) {
+        .curtain-text h2 {
+          font-size: 18px;
+        }
+        .curtain-text p {
+          font-size: 12px;
+        }
+        .curved-textpath {
+          font-size: 35px;
+        }
+        .photo {
+          height: 180px;
+        }
+        .right-box h2 {
+          font-size: 16px;
+        }
+        .right-box p,
+        .signature {
+          font-size: 13px;
+        }
+        .qa-section h3 {
+          font-size: 18px;
+        }
+        .qa-section > p,
+        .qa-box p {
+          font-size: 12px;
+        }
+        .qa-box h4 {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen">
+      <div id="loginBox">
+        <h2 style="color: #d94a6f">Login Required</h2>
+        <p>Keep this special surprise private 😉</p>
+        <input id="password" type="password" placeholder="Password" />
+        <button id="loginBtn">Enter</button>
+        <p id="loginError">Incorrect password.</p>
+      </div>
+    </div>
+
+    <!-- Curtains -->
+    <div class="wrap">
+      <main class="stage" id="stage">
+        <div class="curtain-wrap" id="curtains">
+          <div class="curtain left"></div>
+          <div class="curtain right"></div>
+          <div class="curtain-text">
+            <h2>Tap to open your birthday surprise</h2>
+            <p>Shearil, this is all for you! 🎂💖</p>
+          </div>
+        </div>
+
+        <!-- Floating icons -->
+        <div id="floatingIcons"></div>
+
+        <!-- Main Content -->
+        <section class="content" id="content" aria-hidden="true">
+          <div class="curved-header">
+            <svg class="curved-svg" viewBox="0 0 1200 200" aria-hidden="true">
+              <defs>
+                <path id="p1" d="M140 140 C 350 30, 850 30, 1060 140" />
+              </defs>
+              <text>
+                <textPath href="#p1" startOffset="13%" class="curved-textpath">
+                  HAPPY BIRTHDAY SHEARIL ❤️
+                </textPath>
+              </text>
+            </svg>
+          </div>
+
+          <div class="card">
+            <div class="inner">
+              <div class="left-box">
+                <div class="photo">
+                  <img src="haha.jpg" alt="Memory photo" />
+                </div>
+              </div>
+              <div class="right-box">
+                <h2>To my dearest,</h2>
+                <p>
+                  Happy Birthday ❤️. I hope your day is full of joy and
+                  laughter. I also want to say something I should have said long
+                  ago: you’ve always meant more to me than I ever managed to
+                  show, and I’m truly sorry for the silence and distance. You
+                  deserve to know that.
+                </p>
+                <p class="signature">Always, your ZENISH</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="qa-section" aria-labelledby="qa-title">
+            <h3 id="qa-title">The Questions I Know You Had…</h3>
+            <p>
+              I know you had questions you never said out loud. My silence left
+              you guessing, and I’ve carried that regret every day. I want to
+              try to say what I should have said before.
+            </p>
+
+            <div class="qa-box">
+              <h4>“Did he lose interest?”</h4>
+              <p>
+                No. Never. I stepped back not because I wanted to, but because I
+                was scared. Scared that if I said something wrong, I might push
+                you away. My fear made me quiet, and it hurt you and that stays
+                with me.
+              </p>
+            </div>
+            <div class="qa-box">
+              <h4>“Was I not enough?”</h4>
+              <p>
+                You were always more than enough. It was me, not you. My
+                insecurities made me doubt things that were never true. You’ve
+                always been amazing, even when I failed to show it.
+              </p>
+            </div>
+            <div class="qa-box">
+              <h4>“Did he replace me?”</h4>
+              <p>
+                Never. People like you leave marks that stay. Nothing can take
+                that away. You’re irreplaceable dear.
+              </p>
+            </div>
+            <div class="qa-box">
+              <h4>“Why did he disappear?”</h4>
+              <p>
+                I didn’t know how to explain what I felt. I thought silence was
+                easier, but it only caused pain. That was my mistake, and I’m
+                sorry you had to feel it.
+              </p>
+            </div>
+            <div class="qa-box">
+              <h4>“Does he still care?”</h4>
+              <p>
+                Always. Quietly, deeply. Not to ask for anything, not to change
+                the past — just because you mattered so much. You always have,
+                you always will.
+              </p>
+            </div>
+
+            <p class="end-note">
+              I know I’ve hurt you and caused confusion, and I’m truly sorry.
+              You didn’t deserve that. You deserve peace, happiness, and someone
+              who treats you right. Even if I’m not the one, I’ll always care
+              for you, quietly and deeply.
+            </p>
+            <p>Always for you even when I am not yours dear.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Music -->
+    <audio id="bg-audio" src="bhawana.mp3" loop preload="auto"></audio>
+
+    <script>
+      // ---------- LOGIN SCRIPT ----------
+      (function () {
+        const loginScreen = document.getElementById("loginScreen");
+        const loginBtn = document.getElementById("loginBtn");
+        const box = document.getElementById("loginBox");
+        const PASS = "sheru";
+
+        loginBtn.addEventListener("click", function () {
+          const p = document.getElementById("password").value.trim();
+          const err = document.getElementById("loginError");
+          if (p === PASS) {
+            err.style.display = "none";
+            loginScreen.style.transition = "opacity 0.6s ease";
+            loginScreen.style.opacity = "0";
+            setTimeout(() => (loginScreen.style.display = "none"), 600);
+          } else {
+            err.style.display = "block";
+            box.style.animation = "shake 0.3s";
+            setTimeout(() => (box.style.animation = ""), 300);
+          }
+        });
+      })();
+
+      // ---------- ENTRY CURTAIN & Floating Icons ----------
+      (function () {
+        const stage = document.getElementById("stage");
+        const curtains = document.getElementById("curtains");
+        const audio = document.getElementById("bg-audio");
+        const floatingContainer = document.getElementById("floatingIcons");
+        let opened = false;
+
+        function createFloatingIcon() {
+          const icons = ["❤️", "🎈", "🎂"];
+          const icon = document.createElement("div");
+          icon.className = "floating-icon";
+          icon.style.left = Math.random() * 90 + "%";
+          icon.style.fontSize = 16 + Math.random() * 24 + "px";
+          icon.style.animationDuration = 5 + Math.random() * 5 + "s";
+          icon.innerText = icons[Math.floor(Math.random() * icons.length)];
+          floatingContainer.appendChild(icon);
+          setTimeout(() => icon.remove(), 10000);
+        }
+
+        function startFloating() {
+          setInterval(createFloatingIcon, 500);
+        }
+
+        function openCurtains() {
+          if (opened) return;
+          opened = true;
+          stage.classList.add("curtain-open");
+          curtains.classList.add("curtain-open");
+          stage.classList.add("revealed");
+
+          if (audio) {
+            audio.volume = 0.8;
+            audio.play().catch(() => {
+              window.addEventListener("touchstart", () => audio.play(), {
+                once: true,
+              });
+            });
+          }
+
+          startFloating();
+        }
+
+        curtains.addEventListener("click", openCurtains);
+        curtains.addEventListener("touchstart", openCurtains);
+      })();
+    </script>
+  </body>
+</html>
